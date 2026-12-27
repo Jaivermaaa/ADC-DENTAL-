@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anjali Dental Clinic, Vadodara | Dr. Harsh Thakar</title>
+<meta name="description" content="Family dentistry by Dr. Harsh Thakar in Vadodara, Godhra and Ahmedabad: root canals, implants, braces and aligners, cleaning and children's dentistry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#07353b; --teal:#0b746f; --mint:#dcf0eb; --porcelain:#f6faf9;
+  --marigold:#f4ab3c; --ink:#0d2327; --muted:#4a6367; --line:#cfe2de; --white:#fff;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+  --wrap:min(1180px,100% - 48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--porcelain);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.4vw,4.3rem);font-weight:750}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:600}
+p{text-wrap:pretty}
+a{color:inherit}
+img,svg,iframe{max-width:100%}
+.wrap{width:var(--wrap);margin-inline:auto}
+section{padding-block:clamp(64px,8vw,112px)}
+.intro{max-width:58ch;margin-bottom:44px}
+.intro p{color:var(--muted);margin-top:14px}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:100;background:var(--white);padding:10px 16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border:2px solid transparent;border-radius:999px;font:700 1rem var(--body);text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.btn-main{background:var(--marigold);color:var(--petrol)}
+.btn-main:hover{background:#ffbd57}
+.btn-dark{background:var(--petrol);color:var(--white)}
+.btn-dark:hover{background:var(--teal)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:var(--mint);color:var(--petrol)}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(246,250,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50% 50% 16px 16px;background:var(--petrol)}
+.brand b{display:block;font:750 1.1rem/1.2 var(--display)}
+.brand small{display:block;color:var(--muted);font-size:.82rem}
+nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:.96rem}
+nav a{text-decoration:none}
+nav a:not(.btn):hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
+#menu{display:none;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font:700 .95rem var(--body);color:var(--petrol)}
+
+/* Hero */
+.hero{background:var(--petrol);color:var(--white);padding-block:clamp(40px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;font-weight:600;color:var(--mint)}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--marigold)}
+.status.open i{background:#5ee6a8}
+.hero .lede{margin:22px 0 32px;font-size:1.15rem;color:#c4dedb;max-width:46ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-line:hover{background:var(--mint)}
+
+/* Tooth chart */
+.chart{background:var(--white);color:var(--ink);border-radius:220px 220px 28px 28px;padding:30px clamp(16px,3vw,32px) 28px}
+.chart h2{font-size:1.35rem;text-align:center}
+#arch{display:block;width:100%;max-width:340px;height:auto;margin:14px auto}
+.tooth{fill:#eaf4f2;stroke:#8fbab4;stroke-width:1.6;transition:fill .35s,stroke .35s,transform .35s}
+.tooth.on{fill:var(--marigold);stroke:#a86a0c}
+.tooth.gap{fill:var(--white);stroke:#a86a0c;stroke-dasharray:4 3}
+.tooth.clean{fill:#9fe3d6;stroke:var(--teal)}
+#wire{fill:none;stroke:var(--petrol);stroke-width:2;opacity:0;transition:opacity .3s}
+#wire.show{opacity:1}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{min-height:42px;padding:8px 15px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:600 .93rem var(--body);cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.answer{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:96px}
+.answer strong{display:block;font-family:var(--display);font-size:1.1rem}
+.answer span{display:block;color:var(--muted);font-size:.93rem;line-height:1.5}
+.answer .btn{flex:none;min-height:44px;padding:8px 20px;font-size:.93rem}
+
+/* Branch strip */
+.strip{background:var(--mint)}
+.strip .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding-block:24px}
+.strip b{display:block;font-family:var(--display);font-size:1.08rem}
+.strip span{color:var(--muted);font-size:.95rem}
+
+/* Treatments */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:2px solid var(--petrol)}
+.treat{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:30px 0;border-bottom:1px solid var(--line);align-content:start}
+.treat[hidden]{display:none}
+.treat .ico{width:56px;height:56px;padding:13px;border-radius:50% 50% 18px 18px;background:var(--mint);color:var(--teal)}
+.treat p{color:var(--muted);margin:8px 0 12px}
+.link{background:none;border:0;padding:6px 0;font:700 .97rem var(--body);color:var(--teal);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.link:hover{color:var(--petrol)}
+
+/* Doctor */
+.doctor{background:var(--white)}
+.doc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:var(--mint);display:grid;place-items:center;text-align:center;color:var(--petrol)}
+.portrait b{display:block;font:750 clamp(4rem,9vw,7rem)/1 var(--display)}
+.portrait span{font-weight:600}
+.doctor p{color:var(--muted);margin-top:18px;max-width:62ch}
+.promises{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:32px}
+.promises li{border-top:3px solid var(--marigold);padding-top:12px}
+.promises b{display:block}
+.promises span{color:var(--muted);font-size:.95rem}
+
+/* Visit steps */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps li{counter-increment:s;position:relative;padding-top:76px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--petrol);color:var(--white);font:750 1.3rem var(--display);z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:25px;left:52px;right:-28px;border-top:2px dashed var(--teal)}
+.steps p{color:var(--muted);margin-top:8px}
+
+/* Reviews */
+.reviews{background:var(--teal);color:var(--white);padding-block:56px}
+.reviews .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.reviews p{max-width:52ch;margin-top:10px;color:#e1f4f0}
+.reviews .btn-line:hover{background:var(--white)}
+
+/* Guides and FAQ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:start}
+.guide{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:14px;cursor:pointer;color:var(--ink);font:400 .97rem/1.55 var(--body)}
+.guide strong{display:block;font:600 1.15rem/1.3 var(--display);margin-bottom:6px}
+.guide span{color:var(--muted)}
+.guide:hover{border-color:var(--teal);background:var(--mint)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line);margin-top:14px}
+summary{display:flex;justify-content:space-between;gap:16px;padding:19px 0;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:20px;color:var(--muted)}
+
+/* Booking */
+.booking{background:var(--mint)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.panel{background:var(--white);border-radius:28px;padding:clamp(20px,3.5vw,36px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--mint);padding:6px;border-radius:999px;margin-bottom:22px}
+.tabs .chip{border:0;background:transparent}
+.tabs .chip[aria-pressed="true"]{background:var(--petrol)}
+address{font-style:normal;margin:8px 0 14px;color:var(--muted)}
+iframe{display:block;width:100%;height:290px;border:0;border-radius:16px;margin-top:18px;background:var(--mint)}
+label,legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+input,select{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--porcelain);color:var(--ink);font:500 1rem var(--body)}
+.field{margin-top:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slots label{margin:0;position:relative}
+.slots input{position:absolute;opacity:0}
+.slots span{display:block;text-align:center;padding:10px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.slots small{display:block;font-weight:500}
+.slots input:checked+span{background:var(--petrol);border-color:var(--petrol);color:var(--white)}
+.slots input:focus-visible+span{outline:3px solid var(--marigold)}
+#error{color:#a8261b;font-weight:600;margin-top:14px}
+form .btn{width:100%;margin-top:20px}
+.note{font-size:.9rem;color:var(--muted);text-align:center;margin-top:10px}
+#done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:22px 0;padding:20px;border-radius:16px;background:var(--porcelain)}
+#done dt{color:var(--muted)}
+#done dd{text-align:right;font-weight:700;overflow-wrap:anywhere}
+
+/* Footer and mobile bar */
+footer{background:var(--petrol);color:#c4dedb;padding-block:56px 32px;font-size:.96rem}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h3{color:var(--white);font-size:1.1rem;margin-bottom:10px}
+.phone{font:750 1.9rem var(--display);color:var(--white);text-decoration:none}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem}
+.mobile-bar{display:none}
+
+dialog{width:min(640px,100% - 32px);max-height:85vh;margin:auto;border:0;border-radius:24px;padding:clamp(22px,4vw,36px);color:var(--ink)}
+dialog::backdrop{background:rgba(7,53,59,.72)}
+dialog p{margin-top:14px}
+dialog .actions{margin-top:24px}
+
+.hero{background:linear-gradient(95deg,rgba(7,53,59,.96) 35%,rgba(7,53,59,.74)),url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1800&q=70") center/cover,var(--petrol)}
+.list{grid-template-columns:repeat(4,1fr);gap:20px;border:0}
+.treat{display:flex;flex-direction:column;gap:0;padding:0;background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.treat .body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:20px}
+.treat .link{margin-top:auto}
+.shot{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--mint)}
+.steps .shot{border-radius:16px;margin-bottom:14px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.team article{border:1px solid var(--line);border-radius:24px;padding:28px}
+.team i{display:grid;place-items:center;width:84px;height:84px;margin-bottom:18px;border-radius:50% 50% 22px 22px;background:var(--mint);color:var(--petrol);font:750 1.7rem var(--display);font-style:normal}
+.team strong{display:block;margin-top:6px;color:var(--teal)}
+.tabs{grid-template-columns:repeat(4,1fr)}
+.foot{grid-template-columns:repeat(4,1fr)}
+footer a{overflow-wrap:anywhere}
+
+footer p+h3{margin-top:18px}
+/* Screen sizes */
+@media (min-width:1500px){
+  :root{--wrap:1320px}
+  body{font-size:1.125rem}
+}
+@media (max-width:1024px){
+  #menu{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:76px;flex-direction:column;align-items:stretch;gap:4px;padding:16px 24px 24px;background:var(--porcelain);border-bottom:1px solid var(--line);max-height:calc(100dvh - 76px);overflow:auto}
+  nav.open{display:flex}
+  nav a:not(.btn){padding:10px 0}
+  .list{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{text-align:center}
+  .hero .lede{margin-inline:auto}
+  .hero .actions{justify-content:center}
+  .chart{width:min(560px,100%);margin-inline:auto}
+}
+@media (max-width:860px){
+  .two,.book-grid{grid-template-columns:1fr}
+  .tabs{grid-template-columns:1fr 1fr;border-radius:20px}
+  .portrait{width:min(300px,100%);margin-inline:auto}
+  .steps{grid-template-columns:1fr}
+  .steps li{padding:4px 0 0 76px;min-height:64px}
+  .steps li:not(:last-child)::after{top:52px;bottom:-28px;left:25px;right:auto;border-top:0;border-left:2px dashed var(--teal)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--wrap:calc(100% - 32px)}
+  .strip .wrap{grid-template-columns:1fr;gap:14px}
+  .hero-copy{text-align:left}
+  .hero .lede{margin-inline:0}
+  .hero .actions .btn,.reviews .btn{width:100%}
+  .chart{border-radius:150px 150px 22px 22px;padding-top:36px}
+  .answer{flex-direction:column;align-items:stretch;text-align:center}
+  .list,.team,.row,.foot{grid-template-columns:1fr}
+  body{padding-bottom:78px}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;z-index:50;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
+  .mobile-bar .btn{min-height:46px}
+}
+@media (max-width:380px){
+  body{font-size:1rem}
+  .brand small{display:none}
+  .brand b{font-size:1rem}
+  .slots{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#">
+      <span class="logo">
+        <svg viewBox="0 0 64 40" width="40" height="25" fill="none" aria-hidden="true">
+          <path d="M5 33 13.5 8h3L25 33h-3.8l-2-6.2h-8.4L8.8 33H5Zm6.8-9.4h6.4L15 13.4l-3.2 10.2Z" fill="#fff"/>
+          <path d="M27.5 8h8C41.8 8 46 12.2 46 20.5S41.8 33 35.5 33h-8V8Z" stroke="#7ce0d8" stroke-width="2.6"/>
+          <path d="M33.2 14.5c-1.2 0-2 1.1-1.9 2.8.1 1.8.7 3.1 1 5.5.2 1.6.8 3.4 1.7 3.4.7 0 1.1-1.6 1.6-1.6s.9 1.6 1.6 1.6c.9 0 1.5-1.8 1.7-3.4.3-2.4.9-3.7 1-5.5.1-1.7-.7-2.8-1.9-2.8-1 0-1.7.7-2.4.7s-1.4-.7-2.4-.7Z" fill="#fff"/>
+          <path d="M59.5 13.2C58.2 11.400 56.300 10.500 54 10.500c-3.900 0-6.300 3.100-6.300 10s2.400 10 6.300 10c2.400 0 4.300-1 5.600-2.900" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span><b>Anjali Dental Clinic</b><small>Dr. Harsh Thakar, Vadodara</small></span>
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#treatments">Treatments</a>
+      <a href="#doctor">Our dentists</a>
+      <a href="#guides">Questions</a>
+      <a href="tel:+918469253033">084692 53033</a>
+      <a class="btn btn-dark" href="#booking">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="status" id="status"><i></i><span>Open Monday to Saturday</span></p>
+      <h1>Gentle dental care for your whole family</h1>
+      <p class="lede">A multispeciality dental clinic led by Dr. Harsh Thakar and Dr. Ayushi Thakar, for children, adults and seniors. Branches in Vadodara, Godhra and Ahmedabad.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#booking">Book a check-up</a>
+        <a class="btn btn-line" href="tel:+918469253033">Call 084692 53033</a>
+      </div>
+    </div>
+
+    <div class="chart">
+      <h2>What brings you in?</h2>
+      <svg id="arch" viewBox="0 0 360 380" role="img" aria-label="Diagram of upper and lower teeth highlighting the chosen concern">
+        <g id="teeth"></g>
+        <path id="wire" d=""/>
+      </svg>
+      <div class="chips" id="concerns" role="group" aria-label="Choose your concern"></div>
+      <div class="answer" aria-live="polite">
+        <div><strong id="a-title"></strong><span id="a-text"></span></div>
+        <button class="btn btn-dark" id="a-book">Book this</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>Four branches</b><span>Two in Vadodara, plus Godhra and Ahmedabad</span></div>
+    <div><b>Morning and evening</b><span>10:00 to 2:00 and 5:00 to 8:00, Sunday closed</span></div>
+    <div><b>Sterilised instruments</b><span>Class-B autoclave for every visit</span></div>
+  </div>
+</div>
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Treatments</h2>
+      <p>Choose one to add it to your appointment request.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter treatments">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="restore" aria-pressed="false">Repair and replace</button>
+      <button class="chip" data-f="cosmetic" aria-pressed="false">Smile and alignment</button>
+      <button class="chip" data-f="prevent" aria-pressed="false">Prevention and children</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="doctor" id="doctor">
+  <div class="wrap">
+    <div class="intro"><h2>Meet your dentists</h2><p>They explain the diagnosis in plain words and give you the plan and cost before treatment starts.</p></div>
+    <!-- To add real photos, replace each <i> with an <img> of the dentist. -->
+    <div class="team">
+      <article><i>HT</i><h3>Dr. Harsh Thakar</h3><p>B.D.S., M.D.S.</p><strong>Orthodontist and clear aligners specialist</strong></article>
+      <article><i>AT</i><h3>Dr. Ayushi Thakar</h3><p>B.D.S.</p><strong>Senior dental surgeon and cosmetic dentist</strong></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="intro"><h2>Your first visit</h2></div>
+    <ol class="steps">
+      <li><img class="shot" src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=800&q=70" alt="A modern clinic waiting room" loading="lazy"><h3>Call or send a request</h3><p>Pick a branch, a day and a morning or evening slot. The clinic confirms the time with you.</p></li>
+      <li><img class="shot" src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=800&q=70" alt="A dentist talking with a seated patient" loading="lazy"><h3>Check-up and plan</h3><p>The dentist examines your teeth, then walks you through your options and costs.</p></li>
+      <li><img class="shot" src="https://images.pexels.com/photos/3881325/pexels-photo-3881325.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A dentist and assistant treating a patient" loading="lazy"><h3>Treatment and aftercare</h3><p>Treatment goes at a comfortable pace, and you leave knowing how to look after it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div>
+      <h2>Read what patients say</h2>
+      <p>See reviews for each branch on Google Maps. Visited us already? Your feedback helps other families choose.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Anjali+Dental+Clinic+Warasiya+Vadodara">Warasiya reviews</a>
+      <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Anjali+Dental+Clinic+Waghodia+Road+Vadodara">Waghodia Road reviews</a>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap two">
+    <div>
+      <h2>Short guides</h2>
+      <button class="guide" data-g="0"><strong>Root canal treatment: what happens</strong><span>The visit, comfort and recovery.</span></button>
+      <button class="guide" data-g="1"><strong>Dental implants: what to expect</strong><span>Replacing a missing tooth, and caring for it.</span></button>
+      <button class="guide" data-g="2"><strong>Braces or clear aligners?</strong><span>How comfort and visibility compare.</span></button>
+    </div>
+    <div>
+      <h2>Common questions</h2>
+      <details name="faq" open><summary>Will a root canal hurt?</summary><p>The area is numbed with local anaesthetic first, so you should feel pressure more than pain. Tell the dentist straight away if anything hurts. Some soreness for a few days afterwards is normal.</p></details>
+      <details name="faq"><summary>How long does a check-up or cleaning take?</summary><p>A consultation usually takes 20 to 30 minutes. Scaling and polishing takes about 30 to 40 minutes.</p></details>
+      <details name="faq"><summary>When should my child first see a dentist?</summary><p>By the first birthday, or within six months of the first tooth appearing. Early, friendly visits help prevent cavities and fear of the dentist.</p></details>
+      <details name="faq"><summary>What are your timings?</summary><p>10:00 AM to 2:00 PM and 5:00 PM to 8:00 PM. The clinic is closed on Sunday.</p></details>
+      <details name="faq"><summary>Is every treatment available at every branch?</summary><p>Please call your nearest branch to confirm before you visit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Book your visit</h2>
+      <p>Choose a branch, then send your request on WhatsApp or call us.</p>
+    </div>
+    <div class="book-grid">
+      <div class="panel">
+        <div class="tabs" role="group" aria-label="Branch">
+          <button class="chip" data-b="0" aria-pressed="true">Warasiya</button>
+          <button class="chip" data-b="1" aria-pressed="false">Waghodia Road</button>
+          <button class="chip" data-b="2" aria-pressed="false">Godhra</button>
+          <button class="chip" data-b="3" aria-pressed="false">Ahmedabad</button>
+        </div>
+        <h3 id="b-name"></h3>
+        <address id="b-address"></address>
+        <a class="link" id="b-tel"></a><br>
+        <a class="link" id="b-dir" target="_blank" rel="noopener">Get directions</a>
+        <iframe id="b-map" title="Map of the selected clinic" loading="lazy"></iframe>
+      </div>
+
+      <div class="panel">
+        <form id="form" novalidate>
+          <h3>Request an appointment</h3>
+          <div class="field"><label for="f-branch">Clinic</label>
+            <select id="f-branch"><option value="0">Warasiya, Vadodara</option><option value="1">Waghodia Road, Vadodara</option><option value="2">Godhra</option><option value="3">Ahmedabad</option></select></div>
+          <div class="field"><label for="f-treat">Treatment</label><select id="f-treat"></select></div>
+          <div class="field"><label for="f-date">Preferred date</label><input type="date" id="f-date"></div>
+          <fieldset class="field"><legend>Preferred time</legend>
+            <div class="slots">
+              <label><input type="radio" name="slot" value="Morning (10:00 AM to 2:00 PM)" checked><span>Morning<small>10:00 to 2:00</small></span></label>
+              <label><input type="radio" name="slot" value="Evening (5:00 PM to 8:00 PM)"><span>Evening<small>5:00 to 8:00</small></span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="field"><label for="f-name">Patient name</label><input id="f-name" autocomplete="name"></div>
+            <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel"></div>
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <button class="btn btn-main" type="submit">Review my request</button>
+          <p class="note">No advance payment needed.</p>
+        </form>
+
+        <div id="done" hidden tabindex="-1">
+          <h3>One more step: send your request</h3>
+          <p>Nothing has been sent yet. Your slot is booked only after the clinic confirms it.</p>
+          <dl id="summary"></dl>
+          <div class="actions">
+            <a class="btn btn-main" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-dark" id="call-branch" href="tel:+918469253033">Call this branch</a>
+            <button class="link" id="edit">Edit details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h3>Anjali Dental Clinic</h3><p>10:00 AM to 2:00 PM and 5:00 PM to 8:00 PM.<br>Sunday closed.</p><p><a href="mailto:anjalidentalclinic7@gmail.com">anjalidentalclinic7@gmail.com</a><br><a href="https://www.adcdentalchain.com" target="_blank" rel="noopener">www.adcdentalchain.com</a></p></div>
+      <div><h3>Vadodara, Warasiya</h3><p>202, Sai Paramount, near Madhuram Hospital<br><a href="tel:+918469253033">84692 53033</a></p><h3>Vadodara, Waghodia Road</h3><p>Parivar-1, beside Shreeji Hospital<br><a href="tel:+918487094944">84870 94944</a></p></div>
+      <div><h3>Godhra</h3><p>Vishwakarma Chowk<br><a href="tel:+918511094944">85110 94944</a><br><a href="tel:+912672253033">02672 253033</a></p></div>
+      <div><h3>Ahmedabad</h3><p>Shivaji Complex, Ghodasar Canal Road<br><a href="tel:+919824103747">98241 03747</a><br><a href="tel:+919327777230">93277 77230</a></p></div>
+    </div>
+    <p style="margin-top:28px;font-size:.85rem">Treatment and visit photos are illustrative stock images from Unsplash and Pexels, not of this clinic.</p>
+    <div class="legal"><span>© <span id="year">2026</span> Anjali Dental Clinic</span><span>HREF OFFICIAL</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-dark" href="tel:+918469253033">Call</a>
+  <a class="btn btn-main" href="#booking">Book a visit</a>
+</div>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <h2 id="m-title"></h2>
+  <div id="m-body"></div>
+  <p><small>General information only. Your dentist will advise you after an examination.</small></p>
+  <div class="actions">
+    <a class="btn btn-main" id="m-book" href="#booking">Book a consultation</a>
+    <button class="btn btn-line" id="m-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const all = q => document.querySelectorAll(q);
+const press = (group, el) => group.forEach(b => b.setAttribute('aria-pressed', b === el));
+
+/* Menu */
+const setMenu = open => { $('nav').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); $('menu').textContent = open ? 'Close' : 'Menu'; };
+$('menu').onclick = () => setMenu(!$('nav').classList.contains('open'));
+all('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* Open or closed, in India time */
+(function () {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const m = p.hour * 60 + +p.minute, sun = p.weekday === 'Sun';
+  const open = !sun && ((m >= 600 && m < 840) || (m >= 1020 && m < 1200));
+  let text = 'Open now';
+  if (sun) text = 'Closed on Sunday, opens Monday at 10:00 AM';
+  else if (!open) text = m < 600 ? 'Closed now, opens at 10:00 AM' : m < 1020 ? 'Closed for the break, opens at 5:00 PM' : p.weekday === 'Sat' ? 'Closed now, reopens Monday at 10:00 AM' : 'Closed now, opens tomorrow at 10:00 AM';
+  $('status').classList.toggle('open', open);
+  $('status').querySelector('span').textContent = text;
+})();
+
+/* Tooth chart */
+const NS = 'http://www.w3.org/2000/svg';
+let teeth = [];
+function drawTeeth(perArch) {
+  $('teeth').textContent = ''; teeth = [];
+  const half = perArch / 2;
+  [-1, 1].forEach(dir => {
+    for (let i = 0; i < perArch; i++) {
+      const t = Math.PI * (0.04 + 0.92 * i / (perArch - 1));
+      const x = 180 - 128 * Math.cos(t);
+      const y = 190 + dir * (22 + 138 * Math.sin(t));
+      const fromMid = Math.abs(i - (perArch - 1) / 2) / half;
+      const size = perArch === 10 ? 1.25 : 1;
+      const w = (fromMid > .6 ? 27 : fromMid > .35 ? 21 : 18) * size;
+      const h = (fromMid > .6 ? 27 : 29) * size;
+      const angle = Math.atan2(dir * 138 * Math.cos(t), 128 * Math.sin(t)) * 180 / Math.PI;
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', -w / 2); r.setAttribute('y', -h / 2);
+      r.setAttribute('width', w); r.setAttribute('height', h);
+      r.setAttribute('rx', fromMid > .6 ? 10 : 8);
+      r.setAttribute('class', 'tooth');
+      const base = `translate(${x}px,${y}px) rotate(${angle}deg)`;
+      r.style.transform = base;
+      $('teeth').appendChild(r);
+      teeth.push({el:r, base, x, y});
+    }
+  });
+}
+const concerns = [
+  {chip:'Check-up', title:'General check-up', text:'A full look at teeth and gums, usually 20 to 30 minutes.', treat:'General check-up'},
+  {chip:'Toothache', title:'Root canal or filling', text:'Pain has many causes. An examination shows which care you need.', treat:'Root canal treatment', on:[28]},
+  {chip:'Missing tooth', title:'Dental implant', text:'A titanium root with a matched crown fills the gap.', treat:'Dental implants', gap:[19]},
+  {chip:'Crooked teeth', title:'Braces or aligners', text:'Fixed or removable options to line teeth up.', treat:'Braces and aligners', wire:true},
+  {chip:'Stains, tartar', title:'Scaling and polishing', text:'Ultrasonic cleaning for healthier gums.', treat:'Scaling and polishing', clean:true},
+  {chip:'Chipped tooth', title:'Tooth-coloured filling', text:'Composite repair matched to your tooth.', treat:'Cosmetic fillings', on:[8]},
+  {chip:'My child', title:"Children's dentistry", text:'Children have 20 baby teeth. We check them gently.', treat:"Children's dentistry", child:true}
+];
+let current = concerns[0], shown = 0;
+function showConcern(c) {
+  current = c;
+  const n = c.child ? 10 : 16;
+  if (n !== shown) { drawTeeth(n); shown = n; }
+  teeth.forEach((t, i) => {
+    t.el.setAttribute('class', 'tooth' + (c.on?.includes(i) ? ' on' : '') + (c.gap?.includes(i) ? ' gap' : '') + (c.clean ? ' clean' : ''));
+    const crooked = c.wire && i >= 5 && i <= 10;
+    t.el.style.transform = t.base + (crooked ? ` rotate(${[18,-14,11,-19,15,-10][i - 5]}deg)` : '');
+    if (crooked) t.el.classList.add('on');
+  });
+  $('wire').setAttribute('d', c.wire ? 'M' + teeth.slice(5, 11).map(t => `${t.x} ${t.y}`).join(' L') : '');
+  $('wire').classList.toggle('show', !!c.wire);
+  $('a-title').textContent = c.title;
+  $('a-text').textContent = c.text;
+}
+concerns.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = c.chip; b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => { press(all('#concerns .chip'), b); showConcern(c); };
+  $('concerns').appendChild(b);
+});
+showConcern(concerns[0]);
+
+/* Treatments */
+const tooth = '<path d="M12 3c-2.200 0-3.500 1.100-4.800 1.100-2 0-3.200 1.700-3 4.400.2 2.400.9 4.200 1.300 7.500.3 2.200 1.200 4.500 2.500 4.500 1.100 0 1.600-4 4-4s2.900 4 4 4c1.300 0 2.200-2.300 2.500-4.500.4-3.300 1.100-5.100 1.3-7.5.2-2.7-1-4.4-3-4.4C15.500 4.100 14.200 3 12 3Z"/>';
+const treatments = [
+ [
+  "General dentistry",
+  "prevent",
+  "Examinations, advice and everyday care for the whole family.",
+  "General check-up",
+  "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=70",
+  "Dental examination with a mirror and tool"
+ ],
+ [
+  "Root canal treatment",
+  "restore",
+  "Removes infection, relieves pain and helps save your natural tooth.",
+  "Root canal treatment",
+  "https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=800&q=70",
+  "Two dentists in protective gear treating a patient"
+ ],
+ [
+  "Dental implants",
+  "restore",
+  "A titanium root and crown to replace a missing tooth.",
+  "Dental implants",
+  "https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=800&q=70",
+  "A model of a dental implant among teeth"
+ ],
+ [
+  "Braces and aligners",
+  "cosmetic",
+  "Fixed braces or clear aligners for teenagers and adults.",
+  "Braces and aligners",
+  "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=70",
+  "A person fitting a clear aligner"
+ ],
+ [
+  "Cosmetic dentistry",
+  "cosmetic",
+  "Tooth-coloured fillings and repairs for chipped teeth.",
+  "Cosmetic fillings",
+  "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?auto=format&fit=crop&w=800&q=70",
+  "A woman smiling"
+ ],
+ [
+  "Dental laser",
+  "restore",
+  "Laser-assisted treatment. Ask the dentist whether it suits your case.",
+  "Dental laser",
+  "https://images.pexels.com/photos/3779706/pexels-photo-3779706.jpeg?auto=compress&cs=tinysrgb&w=800",
+  "A dental procedure in a clinic"
+ ],
+ [
+  "Children's dentistry",
+  "prevent",
+  "Friendly check-ups and gentle cavity care.",
+  "Children's dentistry",
+  "https://images.pexels.com/photos/7800560/pexels-photo-7800560.jpeg?auto=compress&cs=tinysrgb&w=800",
+  "A dentist with a smiling child"
+ ],
+ [
+  "Scaling and polishing",
+  "prevent",
+  "Ultrasonic cleaning that removes tartar and surface stains.",
+  "Scaling and polishing",
+  "https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=800&q=70",
+  "A dental mirror and explorer"
+ ]
+];
+[...new Set(['General check-up', ...treatments.map(t => t[3])])].forEach(n => $('f-treat').add(new Option(n, n)));
+const goBook = name => { showForm(); $('f-treat').value = name; $('booking').scrollIntoView(); };
+treatments.forEach(([name, cat, text, value, src, alt]) => {
+  const a = document.createElement('article');
+  a.className = 'treat'; a.dataset.cat = cat;
+  a.innerHTML = `<img class="shot" src="${src}" alt="${alt}" loading="lazy"><div class="body"><h3>${name}</h3><p>${text}</p><button class="link">Book this treatment</button></div>`;
+  a.querySelector('button').onclick = () => goBook(value);
+  $('list').appendChild(a);
+});
+all('#filters .chip').forEach(b => b.onclick = () => {
+  press(all('#filters .chip'), b);
+  all('.treat').forEach(t => t.hidden = b.dataset.f !== 'all' && t.dataset.cat !== b.dataset.f);
+});
+$('a-book').onclick = () => goBook(current.treat);
+
+/* Branches */
+const branches = [
+ {
+  "name": "Warasiya clinic",
+  "address": "202, 2nd Floor, Sai Paramount, near Madhuram Hospital, Warasiya Ring Road, Vadodara 390006",
+  "dest": "Anjali Dental Clinic, Sai Paramount, beside Madhuram Hospital, Warasiya Ring Road, Vadodara 390006",
+  "tel": "8469253033",
+  "shown": "84692 53033"
+ },
+ {
+  "name": "Waghodia Road clinic",
+  "address": "First Floor, Parivar-1, beside Shreeji Hospital, Parivar Char Rasta, Waghodia Road, Vadodara 390020",
+  "dest": "22.292817,73.236849",
+  "tel": "8487094944",
+  "shown": "84870 94944"
+ },
+ {
+  "name": "Godhra clinic",
+  "address": "Vishwakarma Chowk, Godhra 389001. Landline 02672 253033",
+  "dest": "22.773355,73.619078",
+  "tel": "8511094944",
+  "shown": "85110 94944"
+ },
+ {
+  "name": "Ahmedabad clinic",
+  "address": "22-23-24, Shivaji Complex, opposite Amul Parlour, near Smruti Mandir, Ghodasar Canal Road, Ghodasar, Ahmedabad 380050",
+  "dest": "Anjali Dental Clinic, Shivaji Complex, Ghodasar Canal Road, Ghodasar, Ahmedabad 380050",
+  "tel": "9824103747",
+  "shown": "98241 03747"
+ }
+];
+function setBranch(i) {
+  const b = branches[i];
+  press(all('.tabs .chip'), all('.tabs .chip')[i]);
+  $('f-branch').value = i;
+  $('b-name').textContent = b.name;
+  $('b-address').textContent = b.address;
+  $('b-tel').textContent = 'Call ' + b.shown;
+  $('b-tel').href = $('call-branch').href = 'tel:+91' + b.tel;
+  $('b-dir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(b.dest);
+  $('b-map').src = `https://maps.google.com/maps?q=${encodeURIComponent(b.dest)}&z=17&output=embed`;
+}
+all('.tabs .chip').forEach(t => t.onclick = () => setBranch(+t.dataset.b));
+$('f-branch').onchange = e => setBranch(+e.target.value);
+setBranch(0);
+
+/* Booking */
+const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata'}).format(new Date());
+$('f-date').min = today;
+$('year').textContent = today.slice(0, 4);
+function showForm() { $('done').hidden = true; $('form').hidden = false; $('error').hidden = true; }
+$('edit').onclick = showForm;
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const name = $('f-name').value.trim(), date = $('f-date').value;
+  const phone = $('f-phone').value.replace(/[\s-]/g, '').replace(/^(\+91|0)/, '');
+  const fail = (msg, id) => { $('error').textContent = msg; $('error').hidden = false; $(id).focus(); };
+  if (date && date < today) return fail('Choose today or a later date.', 'f-date');
+  if (!name) return fail('Enter the patient name.', 'f-name');
+  if (!/^[6-9]\d{9}$/.test(phone)) return fail('Enter a 10-digit mobile number.', 'f-phone');
+  if (date && new Date(date + 'T12:00:00').getDay() === 0) return fail('The clinic is closed on Sunday. Choose another day.', 'f-date');
+  const rows = [
+    ['Name', name], ['Mobile', phone], ['Clinic', branches[$('f-branch').value].name], ['Treatment', $('f-treat').value],
+    ['Date', date ? date.split('-').reverse().join('/') + '' : 'Any day'],
+    ['Time', document.querySelector('[name=slot]:checked').value]
+  ];
+  $('summary').textContent = '';
+  rows.forEach(([k, v]) => ['dt', 'dd'].forEach((tag, i) => { const el = document.createElement(tag); el.textContent = i ? v : k; $('summary').appendChild(el); }));
+  $('wa').href = 'https://wa.me/91' + branches[$('f-branch').value].tel + '?text=' + encodeURIComponent('Hello Anjali Dental Clinic, I would like an appointment.\n\n' + rows.map(r => r.join(': ')).join('\n'));
+  $('form').hidden = true; $('done').hidden = false; $('done').focus();
+};
+
+/* Guides */
+const guides = [
+  ['Root canal treatment: what happens', `<p>When decay or a crack reaches the nerve of a tooth, a root canal removes the infection and seals the tooth, so you can keep it.</p><p><b>The visit:</b> the area is numbed, then the canals are cleaned, disinfected and filled. It is often done in one sitting, though some teeth need more.</p><p><b>Afterwards:</b> avoid hard chewing on that side until your crown is placed. Call the clinic if you have swelling, fever or worsening pain.</p>`],
+  ['Dental implants: what to expect', `<p>A missing tooth can let neighbouring teeth drift and the jawbone weaken. An implant is a titanium post that works like a tooth root.</p><p><b>The process:</b> the post is placed under local anaesthetic. After it heals, which can take a few months, a matched crown is fitted.</p><p><b>Care:</b> brush, clean between teeth and keep up your check-ups. Not everyone is suited to an implant, so an examination comes first.</p>`],
+  ['Braces or clear aligners?', `<p>Both straighten teeth. The better choice depends on your bite and your routine.</p><p><b>Aligners:</b> nearly invisible and removable for meals. Suited to mild or moderate crowding and spacing, if you wear them as directed.</p><p><b>Braces:</b> fixed metal or ceramic brackets that give close control for more complex bite corrections.</p>`]
+];
+all('.guide').forEach(b => b.onclick = () => { const [t, body] = guides[b.dataset.g]; $('m-title').textContent = t; $('m-body').innerHTML = body; $('modal').showModal(); });
+$('m-close').onclick = $('m-book').onclick = () => $('modal').close();
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').close(); };
+</script>
+</body>
+</html>
